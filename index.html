@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookverse – Where Young Readers Take Flight</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1B8EF8;
+    --blue-dark: #0D6ED6;
+    --blue-light: #E8F4FF;
+    --yellow: #FFD233;
+    --yellow-dark: #F5B800;
+    --coral: #FF6B6B;
+    --mint: #4ECDC4;
+    --purple: #A78BFA;
+    --white: #FFFFFF;
+    --ink: #1A2340;
+    --ink-light: #4A5568;
+    --bg: #F0F8FF;
+    --card-radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .logo { font-family: 'Baloo 2', cursive; }
+
+  /* ── STARS BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle, #1B8EF820 1px, transparent 1px),
+      radial-gradient(circle, #FFD23330 1px, transparent 1px);
+    background-size: 60px 60px, 40px 40px;
+    background-position: 0 0, 30px 30px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    box-shadow: 0 2px 20px rgba(27,142,248,0.15);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--blue);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo span { color: var(--yellow-dark); }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-light);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+
+  .nav-cta {
+    background: var(--blue) !important;
+    color: var(--white) !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--blue-dark) !important;
+    color: var(--white) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 5%;
+    overflow: hidden;
+  }
+
+  .hero-content { max-width: 580px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 .highlight {
+    color: var(--blue);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 6px;
+    background: var(--yellow);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(27,142,248,0.35);
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(27,142,248,0.4);
+  }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--blue);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2.5px solid var(--blue);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--blue-light);
+    transform: translateY(-2px);
+  }
+
+  /* ── HERO ILLUSTRATION ── */
+  .hero-illustration {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(520px, 48vw);
+    pointer-events: none;
+  }
+
+  .floating-books {
+    position: relative;
+    width: 100%;
+    height: 500px;
+  }
+
+  .book-float {
+    position: absolute;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    animation: bookFloat linear infinite;
+  }
+
+  @keyframes bookFloat {
+    0% { transform: translateY(0) rotate(var(--rot)); }
+    50% { transform: translateY(-18px) rotate(var(--rot)); }
+    100% { transform: translateY(0) rotate(var(--rot)); }
+  }
+
+  .book-float:nth-child(1) { width:120px; height:150px; background:#FFD233; top:20px; left:60px; --rot:-8deg; animation-duration:4s; }
+  .book-float:nth-child(2) { width:100px; height:130px; background:#1B8EF8; top:80px; left:220px; --rot:6deg; animation-duration:5s; animation-delay:0.5s; }
+  .book-float:nth-child(3) { width:110px; height:140px; background:#FF6B6B; top:200px; left:30px; --rot:4deg; animation-duration:4.5s; animation-delay:1s; }
+  .book-float:nth-child(4) { width:95px; height:125px; background:#4ECDC4; top:240px; left:200px; --rot:-5deg; animation-duration:5.5s; animation-delay:0.3s; }
+  .book-float:nth-child(5) { width:130px; height:160px; background:#A78BFA; top:120px; left:350px; --rot:3deg; animation-duration:4.8s; animation-delay:0.8s; }
+  .book-float:nth-child(6) { width:90px; height:115px; background:#FFD233; top:330px; left:310px; --rot:-7deg; animation-duration:5.2s; animation-delay:1.2s; }
+
+  /* ── STATS ── */
+  .stats {
+    position: relative; z-index: 1;
+    background: var(--blue);
+    padding: 40px 5%;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    color: var(--white);
+  }
+
+  .stat-number {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 5px 16px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .section-header p {
+    color: var(--ink-light);
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── AGE GROUPS ── */
+  #books {
+    padding: 90px 5%;
+  }
+
+  .age-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+  }
+
+  .age-tab {
+    background: var(--white);
+    border: 2.5px solid transparent;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink-light);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .age-tab:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  .age-tab.active {
+    color: var(--white);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  .age-tab[data-group="babies"].active { background: var(--coral); }
+  .age-tab[data-group="toddlers"].active { background: var(--yellow-dark); }
+  .age-tab[data-group="readers"].active { background: var(--blue); }
+  .age-tab[data-group="explorers"].active { background: var(--purple); }
+
+  /* ── BOOK PANELS ── */
+  .book-panel { display: none; }
+  .book-panel.active { display: block; }
+
+  .age-header {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 30px 36px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(27,142,248,0.08);
+  }
+
+  .age-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .age-header h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .age-header p {
+    color: var(--ink-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .book-card {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(27,142,248,0.08);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(27,142,248,0.18);
+  }
+
+  .book-cover {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+  }
+
+  .book-cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, var(--white));
+  }
+
+  .availability-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  .avail-yes { background: #D1FAE5; color: #065F46; }
+  .avail-no  { background: #FFE4E4; color: #9B1C1C; }
+
+  .book-body { padding: 20px; }
+
+  .book-body h4 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .book-author {
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    margin-bottom: 12px;
+  }
+
+  .book-why {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .book-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .book-tag {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+  }
+
+  .borrow-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid var(--blue);
+    background: transparent;
+    color: var(--blue);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .borrow-btn:hover {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .borrow-btn:disabled {
+    border-color: #ccc;
+    color: #999;
+    cursor: not-allowed;
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    padding: 90px 5%;
+    background: var(--white);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .step {
+    text-align: center;
+    padding: 36px 24px;
+    border-radius: var(--card-radius);
+    background: var(--bg);
+    transition: transform 0.2s;
+  }
+
+  .step:hover { transform: translateY(-4px); }
+
+  .step-num {
+    width: 56px; height: 56px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0 auto 16px;
+  }
+
+  .step-icon { font-size: 2rem; margin-bottom: 14px; }
+
+  .step h4 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 90px 5%;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    background: var(--blue);
+    border-radius: 30px;
+    padding: 50px;
+    text-align: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '📚';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.08;
+    top: -10px;
+    right: -20px;
+  }
+
+  .about-emoji-stack {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 3rem;
+  }
+
+  .about-text h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .about-text p {
+    color: var(--ink-light);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+
+  .about-values {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .value-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .value-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 90px 5%;
+    background: var(--white);
+  }
+
+  .contact-card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--bg);
+    border-radius: 30px;
+    padding: 50px;
+    text-align: center;
+  }
+
+  .contact-card h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .contact-card p {
+    color: var(--ink-light);
+    margin-bottom: 30px;
+    line-height: 1.7;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2px solid #E2E8F0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus,
+  .contact-form select:focus {
+    border-color: var(--blue);
+  }
+
+  .contact-form textarea { resize: vertical; min-height: 110px; }
+
+  .contact-form button {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .contact-form button:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+  }
+
+  /* ── PRICING ── */
+  #pricing {
+    padding: 90px 5%;
+    background: var(--white);
+  }
+
+  .pricing-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 50px;
+  }
+
+  .toggle-label {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink-light);
+    cursor: pointer;
+  }
+
+  .toggle-label.active { color: var(--blue); }
+
+  .toggle-switch {
+    width: 52px; height: 28px;
+    background: var(--blue);
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 50%;
+    top: 3px; left: 3px;
+    transition: transform 0.2s;
+  }
+
+  .toggle-switch.monthly::after { transform: translateX(0); }
+  .toggle-switch.annual::after { transform: translateX(24px); }
+
+  .savings-pill {
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1060px;
+    margin: 0 auto 60px;
+  }
+
+  .pricing-card {
+    background: var(--bg);
+    border-radius: 24px;
+    padding: 36px 30px;
+    border: 2.5px solid transparent;
+    position: relative;
+    transition: all 0.25s;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(27,142,248,0.14);
+  }
+
+  .pricing-card.featured {
+    background: var(--blue);
+    border-color: var(--blue);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(27,142,248,0.35);
+  }
+
+  .pricing-card.featured:hover { transform: translateY(-14px); }
+
+  .plan-badge {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 4px 18px;
+    border-radius: 50px;
+    white-space: nowrap;
+  }
+
+  .plan-icon {
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+  }
+
+  .plan-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .pricing-card.featured .plan-name { color: var(--white); }
+
+  .plan-tagline {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    margin-bottom: 20px;
+  }
+
+  .pricing-card.featured .plan-tagline { color: rgba(255,255,255,0.75); }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .price-currency {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .pricing-card.featured .price-currency { color: var(--yellow); }
+
+  .price-amount {
+    font-family: 'Baloo 2', cursive;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .pricing-card.featured .price-amount { color: var(--white); }
+
+  .price-period {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+  }
+
+  .pricing-card.featured .price-period { color: rgba(255,255,255,0.65); }
+
+  .price-annual-note {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    margin-bottom: 24px;
+  }
+
+  .pricing-card.featured .price-annual-note { color: rgba(255,255,255,0.6); }
+
+  .plan-divider {
+    height: 1px;
+    background: rgba(0,0,0,0.08);
+    margin: 20px 0;
+  }
+
+  .pricing-card.featured .plan-divider { background: rgba(255,255,255,0.2); }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .pricing-card.featured .plan-features li { color: rgba(255,255,255,0.9); }
+
+  .feat-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #D1FAE5;
+    color: #065F46;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .pricing-card.featured .feat-check {
+    background: rgba(255,255,255,0.25);
+    color: var(--white);
+  }
+
+  .plan-cta {
+    width: 100%;
+    padding: 13px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2.5px solid var(--blue);
+    background: transparent;
+    color: var(--blue);
+  }
+
+  .plan-cta:hover {
+    background: var(--blue);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .pricing-card.featured .plan-cta {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--ink);
+  }
+
+  .pricing-card.featured .plan-cta:hover {
+    background: var(--yellow-dark);
+    border-color: var(--yellow-dark);
+    transform: translateY(-2px);
+  }
+
+  /* Age toggle in pricing */
+  .age-pricing-toggle {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .age-ptab {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 2px solid #E2E8F0;
+    background: var(--white);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .age-ptab.active, .age-ptab:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-light);
+  }
+
+  /* Delivery banner */
+  .delivery-banner {
+    background: linear-gradient(135deg, #1B8EF8 0%, #0D6ED6 100%);
+    border-radius: 20px;
+    padding: 30px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1060px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .delivery-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .delivery-text h4 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .delivery-text p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .delivery-days {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .delivery-day {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--white);
+    padding: 50px 5% 30px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo { color: var(--white); margin-bottom: 14px; display: block; }
+  .footer-brand .logo .logo-icon { background: rgba(255,255,255,0.15); }
+  .footer-brand p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.7; }
+
+  .footer-col h5 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    color: var(--yellow);
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,20,50,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    transform: scale(0.95);
+    transition: transform 0.25s;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1); }
+
+  .modal h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+  .modal p { color: var(--ink-light); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.6; }
+
+  .modal-close {
+    float: right;
+    background: #f0f0f0;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: -4px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-illustration { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .stats { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">📚</div>
+    Book<span>verse</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#books">Books</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Subscribe</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact" class="nav-cta">Borrow a Book</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌟 Dubai's Kids Reading Library</div>
+    <h1>Every Child Deserves a <span class="highlight">Universe</span> of Books</h1>
+    <p>No more guessing which books are right for your child's age. We've curated the perfect reading list — so your little one can explore, dream, and grow one book at a time.</p>
+    <div class="hero-btns">
+      <a href="#books" class="btn-primary">🔍 Browse Books by Age</a>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-illustration">
+    <div class="floating-books">
+      <div class="book-float">📗</div>
+      <div class="book-float">📘</div>
+      <div class="book-float">📕</div>
+      <div class="book-float">📙</div>
+      <div class="book-float">📒</div>
+      <div class="book-float">📓</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-number">200+</div>
+    <div class="stat-label">Curated Books</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">4</div>
+    <div class="stat-label">Age Groups</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">0–12</div>
+    <div class="stat-label">Years Covered</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">Free</div>
+    <div class="stat-label">To Browse</div>
+  </div>
+</div>
+
+<!-- BOOKS SECTION -->
+<section id="books">
+  <div class="section-header">
+    <div class="section-tag">📖 Our Collection</div>
+    <h2>Books for Every Stage of Childhood</h2>
+    <p>Tap your child's age group to discover hand-picked books with reasons why they're perfect for that stage of development.</p>
+  </div>
+
+  <!-- AGE TABS -->
+  <div class="age-tabs">
+    <button class="age-tab active" data-group="babies" onclick="switchGroup('babies')">🍼 Ages 0–2</button>
+    <button class="age-tab" data-group="toddlers" onclick="switchGroup('toddlers')">🌈 Ages 3–5</button>
+    <button class="age-tab" data-group="readers" onclick="switchGroup('readers')">🚀 Ages 6–10</button>
+    <button class="age-tab" data-group="explorers" onclick="switchGroup('explorers')">🔭 Ages 11–13</button>
+  </div>
+
+  <!-- BABIES 0-2 -->
+  <div class="book-panel active" id="panel-babies">
+    <div class="age-header">
+      <div class="age-icon" style="background:#FFE4E4;">🍼</div>
+      <div>
+        <h3>Little Ones – Ages 0 to 2</h3>
+        <p>At this stage, reading is all about rhythm, repetition, and bonding. Simple words, bold colours, and rhyming patterns build language foundations and strengthen the parent-child bond.</p>
+      </div>
+    </div>
+    <div class="books-grid">
+
+      <div class="book-card" onclick="openModal('Goodnight Moon','Margaret Wise Brown','A gentle bedtime classic with soothing rhymes that calm babies and help establish sleep routines.','Available','Language development, Rhythm & rhyme, Bedtime routine','🌙','#FFF9E6')">
+        <div class="book-cover" style="background:#FFF9E6;">🌙
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>Goodnight Moon</h4>
+          <div class="book-author">by Margaret Wise Brown</div>
+          <p class="book-why">A soothing bedtime classic. The gentle rhymes help babies recognise patterns in language and ease them into sleep — perfect for a reading routine.</p>
+          <div class="book-tags">
+            <span class="book-tag">Rhymes</span>
+            <span class="book-tag">Bedtime</span>
+            <span class="book-tag">Language</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="openModal('The Very Hungry Caterpillar','Eric Carle','Bold visuals and counting introduce numbers and nature to the youngest readers.','Available','Counting, Nature, Visual stimulation','🐛','#E8F8F0')">
+        <div class="book-cover" style="background:#E8F8F0;">🐛
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>The Very Hungry Caterpillar</h4>
+          <div class="book-author">by Eric Carle</div>
+          <p class="book-why">Bright, punchy artwork grabs little eyes. Counting and food names sneak in early numeracy and vocabulary — brilliantly disguised as pure fun.</p>
+          <div class="book-tags">
+            <span class="book-tag">Counting</span>
+            <span class="book-tag">Colours</span>
+            <span class="book-tag">Nature</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="openModal('Brown Bear, Brown Bear','Bill Martin Jr.','Repetitive structure builds memory and language prediction in babies.','Borrowed – back in 5 days','Memory, Repetition, Animals','🐻','#FFF0E6')">
+        <div class="book-cover" style="background:#FFF0E6;">🐻
+          <span class="availability-badge avail-no">Borrowed</span>
+        </div>
+        <div class="book-body">
+          <h4>Brown Bear, Brown Bear</h4>
+          <div class="book-author">by Bill Martin Jr.</div>
+          <p class="book-why">The predictable "What do you see?" pattern lets babies anticipate what comes next — building memory, animal recognition and early conversational turn-taking.</p>
+          <div class="book-tags">
+            <span class="book-tag">Animals</span>
+            <span class="book-tag">Memory</span>
+            <span class="book-tag">Patterns</span>
+          </div>
+          <button class="borrow-btn" disabled>Back in ~5 days</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TODDLERS 3-5 -->
+  <div class="book-panel" id="panel-toddlers">
+    <div class="age-header">
+      <div class="age-icon" style="background:#FFFBE6;">🌈</div>
+      <div>
+        <h3>Tiny Explorers – Ages 3 to 5</h3>
+        <p>Imagination ignites at this stage! Stories with characters, simple problems, and happy endings help toddlers process emotions, develop empathy, and expand their vocabulary rapidly.</p>
+      </div>
+    </div>
+    <div class="books-grid">
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#E8F4FF;">🐘
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>Elmer the Elephant</h4>
+          <div class="book-author">by David McKee</div>
+          <p class="book-why">Elmer's patchwork colours teach children to celebrate being different. A powerful, joyful lesson in self-acceptance wrapped in a fun story.</p>
+          <div class="book-tags">
+            <span class="book-tag">Emotions</span>
+            <span class="book-tag">Diversity</span>
+            <span class="book-tag">Confidence</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#F0E8FF;">🦁
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>Where the Wild Things Are</h4>
+          <div class="book-author">by Maurice Sendak</div>
+          <p class="book-why">Max's wild adventure helps children understand and process big emotions like anger and frustration — and that home and love are always waiting.</p>
+          <div class="book-tags">
+            <span class="book-tag">Emotions</span>
+            <span class="book-tag">Imagination</span>
+            <span class="book-tag">Family</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#E8FFF4;">🐛
+          <span class="availability-badge avail-no">Borrowed</span>
+        </div>
+        <div class="book-body">
+          <h4>The Gruffalo</h4>
+          <div class="book-author">by Julia Donaldson</div>
+          <p class="book-why">The mouse uses wit over size to outsmart scary creatures — teaching children that clever thinking and confidence matter more than physical strength.</p>
+          <div class="book-tags">
+            <span class="book-tag">Problem Solving</span>
+            <span class="book-tag">Rhymes</span>
+            <span class="book-tag">Courage</span>
+          </div>
+          <button class="borrow-btn" disabled>Back in ~3 days</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- READERS 6-10 -->
+  <div class="book-panel" id="panel-readers">
+    <div class="age-header">
+      <div class="age-icon" style="background:#E8F4FF;">🚀</div>
+      <div>
+        <h3>Young Readers – Ages 6 to 10</h3>
+        <p>Children can now follow longer stories and complex characters. This is the golden age for adventure, mystery, and humour — where a lifelong love of reading is born.</p>
+      </div>
+    </div>
+    <div class="books-grid">
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#FFF9E6;">🧙
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>Harry Potter & the Philosopher's Stone</h4>
+          <div class="book-author">by J.K. Rowling</div>
+          <p class="book-why">An epic adventure that builds reading stamina, introduces rich vocabulary, and teaches friendship, bravery, and the power of choosing what's right over what's easy.</p>
+          <div class="book-tags">
+            <span class="book-tag">Adventure</span>
+            <span class="book-tag">Friendship</span>
+            <span class="book-tag">Courage</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#E8FFF4;">🦊
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>Fantastic Mr. Fox</h4>
+          <div class="book-author">by Roald Dahl</div>
+          <p class="book-why">Roald Dahl's signature wit and warmth. Children love rooting for the underdog — and the story teaches resourcefulness, family loyalty, and outsmarting bullies.</p>
+          <div class="book-tags">
+            <span class="book-tag">Humour</span>
+            <span class="book-tag">Family</span>
+            <span class="book-tag">Clever Thinking</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#F0E8FF;">🕷️
+          <span class="availability-badge avail-no">Borrowed</span>
+        </div>
+        <div class="book-body">
+          <h4>Charlotte's Web</h4>
+          <div class="book-author">by E.B. White</div>
+          <p class="book-why">A beautiful story about friendship, loyalty, and loss — told gently enough for young readers. It's one of the first books that helps children understand life's deeper emotions.</p>
+          <div class="book-tags">
+            <span class="book-tag">Friendship</span>
+            <span class="book-tag">Emotions</span>
+            <span class="book-tag">Nature</span>
+          </div>
+          <button class="borrow-btn" disabled>Back in ~7 days</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EXPLORERS 11-13 -->
+  <div class="book-panel" id="panel-explorers">
+    <div class="age-header">
+      <div class="age-icon" style="background:#F0E8FF;">🔭</div>
+      <div>
+        <h3>Independent Explorers – Ages 11 to 13</h3>
+        <p>Pre-teens are ready for layered stories, diverse perspectives, and real-world themes. These books spark critical thinking and empathy while keeping them absolutely gripped.</p>
+      </div>
+    </div>
+    <div class="books-grid">
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#E8F4FF;">🏹
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>The Hunger Games</h4>
+          <div class="book-author">by Suzanne Collins</div>
+          <p class="book-why">Katniss's story introduces themes of justice, inequality, and moral courage. It's a gripping read that sparks genuine conversations about the world we live in.</p>
+          <div class="book-tags">
+            <span class="book-tag">Justice</span>
+            <span class="book-tag">Courage</span>
+            <span class="book-tag">Critical Thinking</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#E8FFF4;">🌌
+          <span class="availability-badge avail-yes">✓ Available</span>
+        </div>
+        <div class="book-body">
+          <h4>A Wrinkle in Time</h4>
+          <div class="book-author">by Madeleine L'Engle</div>
+          <p class="book-why">A science-fantasy adventure featuring a brilliant girl protagonist. Encourages curiosity about science and the universe while exploring themes of love overcoming darkness.</p>
+          <div class="book-tags">
+            <span class="book-tag">Science</span>
+            <span class="book-tag">Empowerment</span>
+            <span class="book-tag">Adventure</span>
+          </div>
+          <button class="borrow-btn">Borrow This Book</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover" style="background:#FFF0E6;">📔
+          <span class="availability-badge avail-no">Borrowed</span>
+        </div>
+        <div class="book-body">
+          <h4>The Diary of a Young Girl</h4>
+          <div class="book-author">by Anne Frank</div>
+          <p class="book-why">Anne's diary builds historical empathy, emotional intelligence and resilience. One of the most important books a young person can read — told through the eyes of a child their own age.</p>
+          <div class="book-tags">
+            <span class="book-tag">History</span>
+            <span class="book-tag">Empathy</span>
+            <span class="book-tag">Resilience</span>
+          </div>
+          <button class="borrow-btn" disabled>Back in ~10 days</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header">
+    <div class="section-tag">✨ Simple Process</div>
+    <h2>How Bookverse Works</h2>
+    <p>Getting the right book into your child's hands takes just three easy steps.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🎂</div>
+      <div class="step-num">1</div>
+      <h4>Pick Your Child's Age</h4>
+      <p>Browse our four age groups — each curated by child development experts to match your child's reading and emotional stage.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📖</div>
+      <div class="step-num">2</div>
+      <h4>Choose a Book</h4>
+      <p>Read why each book is beneficial, check if it's available, and pick the one that excites your child most.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📬</div>
+      <div class="step-num">3</div>
+      <h4>Borrow & Enjoy</h4>
+      <p>Contact us via the form, collect your book, and return it when done. It's that simple — no fuss, no cost.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🔁</div>
+      <div class="step-num">4</div>
+      <h4>Come Back for More</h4>
+      <p>Finished? Explore a new title. We regularly update our collection so there's always something fresh to discover.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-emoji-stack">
+        <span style="animation: float 3s ease-in-out infinite;">📚</span>
+        <span style="animation: float 3.5s ease-in-out infinite 0.5s;">🌟</span>
+        <span style="animation: float 4s ease-in-out infinite 1s;">🚀</span>
+      </div>
+      <p style="color:rgba(255,255,255,0.85); margin-top:24px; font-size:1.1rem; font-family:'Baloo 2',cursive; font-weight:600;">Where stories come alive</p>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">💙 About Us</div>
+      <h2>We Believe Every Child Is a Reader</h2>
+      <p>As parents ourselves, we know the struggle: you want your child to love reading, but finding the right book at the right time is overwhelming. There are thousands of books out there — which ones actually matter?</p>
+      <p>That's why we created <strong>Bookverse</strong>. We've done the research, consulted child development experts, and hand-selected books that are genuinely transformative for each age group. We tell you exactly why each book is worth your child's time.</p>
+      <p>And because access matters, we let families borrow books from our library — so every child in our community gets a chance to fall in love with reading.</p>
+      <div class="about-values">
+        <div class="value-item"><div class="value-dot"></div>Expert-curated book lists by age group</div>
+        <div class="value-item"><div class="value-dot"></div>Clear reasons why each book benefits your child</div>
+        <div class="value-item"><div class="value-dot"></div>Easy borrowing with real-time availability</div>
+        <div class="value-item"><div class="value-dot"></div>Always growing — new books added regularly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">📬 Get in Touch</div>
+    <h2>Ready to Borrow a Book?</h2>
+    <p>Fill in the form and we'll get back to you to arrange pickup. It's quick, easy, and free.</p>
+  </div>
+  <div class="contact-card">
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" placeholder="Your name" />
+        <input type="email" placeholder="Email address" />
+      </div>
+      <input type="text" placeholder="Child's name" />
+      <select>
+        <option value="" disabled selected>Child's age group</option>
+        <option>Ages 0–2 (Little Ones)</option>
+        <option>Ages 3–5 (Tiny Explorers)</option>
+        <option>Ages 6–10 (Young Readers)</option>
+        <option>Ages 11–13 (Independent Explorers)</option>
+      </select>
+      <input type="text" placeholder="Which book are you interested in?" />
+      <textarea placeholder="Any questions or special requests?"></textarea>
+      <button type="button">Send Borrow Request 📚</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">📚</div>
+        Book<span style="color:var(--yellow)">verse</span>
+      </a>
+      <p>Dubai's curated kids reading library. The right book, at the right age, for every child.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Browse</h5>
+      <ul>
+        <li><a href="#books">Ages 0–2</a></li>
+        <li><a href="#books">Ages 3–5</a></li>
+        <li><a href="#books">Ages 6–10</a></li>
+        <li><a href="#books">Ages 11–13</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Bookverse</h5>
+      <ul>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Borrow a Book</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Bookverse. Made with 📚 and ❤️ for young readers everywhere.</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div style="font-size:3rem; margin-bottom:12px;" id="modal-icon">📗</div>
+    <h3 id="modal-title">Book Title</h3>
+    <div style="font-size:0.85rem; color:var(--ink-light); margin-bottom:6px;" id="modal-author"></div>
+    <div id="modal-avail-badge" style="margin-bottom:16px;"></div>
+    <p id="modal-desc"></p>
+    <div id="modal-tags" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;"></div>
+    <button id="modal-btn" class="borrow-btn" style="margin-top:20px;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); document.getElementById('modal').classList.remove('open')">Request to Borrow →</button>
+  </div>
+</div>
+
+<script>
+  function switchGroup(group) {
+    document.querySelectorAll('.book-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + group).classList.add('active');
+    document.querySelector('[data-group="' + group + '"]').classList.add('active');
+  }
+
+  function openModal(title, author, desc, avail, tags, icon, bg) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-author').textContent = 'by ' + author;
+    document.getElementById('modal-desc').textContent = desc;
+    document.getElementById('modal-icon').textContent = icon;
+    const availEl = document.getElementById('modal-avail-badge');
+    const isAvail = avail === 'Available';
+    availEl.innerHTML = '<span class="availability-badge ' + (isAvail ? 'avail-yes' : 'avail-no') + '" style="position:static;">' + (isAvail ? '✓ Available to borrow' : '⏳ ' + avail) + '</span>';
+    const tagsEl = document.getElementById('modal-tags');
+    tagsEl.innerHTML = tags.split(',').map(t => '<span class="book-tag">' + t.trim() + '</span>').join('');
+    const btn = document.getElementById('modal-btn');
+    btn.disabled = !isAvail;
+    btn.textContent = isAvail ? 'Request to Borrow →' : 'Join Waitlist →';
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open');
+  }
+
+  // Add click handlers to all book cards that don't have onclick
+  document.querySelectorAll('.book-card').forEach(card => {
+    if (!card.getAttribute('onclick')) {
+      card.style.cursor = 'pointer';
+    }
+  });
+</script>
+</body>
+</html>
